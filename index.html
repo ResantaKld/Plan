@@ -41,7 +41,7 @@
   tbody tr:hover{background:var(--accent-soft)}
   .num{text-align:right;white-space:nowrap}
   tfoot td{font-weight:700;border-top:2px solid var(--accent);border-bottom:none;background:var(--accent-soft)}
-  .bar-row{display:grid;grid-template-columns:220px 1fr 110px;gap:8px;align-items:center;padding:2px 0;font-size:13.5px}
+  
   .bar-track{background:var(--accent-soft);border-radius:6px;height:16px;overflow:hidden}
   .bar-fill{height:100%;background:var(--accent-2,#2e75b6);border-radius:6px}
   input.fact{width:130px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;font:inherit;font-variant-numeric:tabular-nums;text-align:right;background:#fbfcff}
@@ -63,7 +63,7 @@
   .fall-d{color:#a83939;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rest-line{padding:6px 14px 10px;color:#8a6407;font-size:12.5px;border-top:1px dashed var(--line)}
   .lost-mgr{margin:14px 0 8px;font-weight:700;color:#1f2a3d;font-size:14px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px}.mgr-arrow{display:inline-block;transition:transform .15s;color:#7a869a;font-size:11px}.mgr-count{color:#7a869a;font-weight:400;font-size:12px}.mgr-block.collapsed .mgr-arrow{transform:rotate(-90deg)}.mgr-block.collapsed .lost-card{display:none}
-  .grid-exec{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--sp-3);align-items:start}
+  .sum-grid{display:grid;grid-template-columns:minmax(150px,auto) 1fr 1fr 1fr;gap:4px 12px;align-items:center;margin-top:var(--sp-3);font-size:13.5px}.sum-grid .lbl{color:var(--muted)}.sum-grid .head{font-weight:700;color:var(--muted);text-align:center;font-size:13px;padding-bottom:4px;border-bottom:1px solid var(--line)}.sum-grid .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.grid-exec{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--sp-3);align-items:start}
   .exec-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--surface);text-align:center}
   .exec-card svg{max-width:100%;height:auto}
   .exec-meta{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
@@ -102,7 +102,7 @@
   .lost-item .num{color:var(--muted)}
   .lost-item .num.neg{color:#c05b5b}
   .lost-empty{padding:8px 14px 12px;color:var(--muted);font-size:12.5px;font-style:italic}
-  @media (max-width:900px){.grid2,.grid3,.grid-exec{grid-template-columns:1fr}.bar-row{grid-template-columns:130px 1fr 90px}}
+  @media (max-width:900px){.grid2,.grid3,.grid-exec{grid-template-columns:1fr}}
   @media (max-width:720px){
     main{padding:var(--sp-2) 0 var(--sp-4)}
     .panel{padding:var(--sp-2)}
@@ -110,15 +110,15 @@
     table{font-size:13px}
     th,td{padding:5px 6px}
     input.fact{width:92px;padding:4px 6px}
-    .bar-row{grid-template-columns:104px 1fr 74px;font-size:12px}
+    
     .legend{font-size:11.5px;gap:4px 10px}
     .donut-title{font-size:12px}
     #t-plan{min-width:660px}
-    #t-doli{min-width:380px}
+    
     header p{font-size:12px}
   }
   @media print{
-    nav,.search,.bar-row .bar-track{display:none}
+    nav,.search{display:none}
     body{background:#fff}
     section[hidden]{display:block}
     .panel{break-inside:avoid}
@@ -129,13 +129,13 @@
 <header>
   <div class="wrap">
     <h1>Планирование продаж — декабрь 2026</h1>
-    <p>Менеджеры: Щудро М.А. и Зейвальд Р.О. · База: факт декабря 2025 (выгрузка 1С, 01.12–31.12.2025) · План = факт × 1,3 · Факт 12.2026 на 04.12.2026</p>
+    <p>Менеджеры: Щудро М.А. и Зейвальд Р.О. · База: факт декабря 2025 (выгрузка 1С, 01.12–31.12.2025) · План = факт × 1,3 · Факт 12.2026 на 08.12.2026</p>
   </div>
 </header>
 
 <nav aria-label="Вкладки">
   <div class="wrap">
-    <button class="tab-btn" id="btn-doli" aria-selected="true" onclick="showTab('doli')">Доли клиентов</button>
+    <button class="tab-btn" id="btn-doli" aria-selected="true" onclick="showTab('doli')">Сводка Декабрь</button>
     <button class="tab-btn" id="btn-plan" aria-selected="false" onclick="showTab('plan')">План Декабрь 2026</button>
     <button class="tab-btn" id="btn-lost" aria-selected="false" onclick="showTab('lost')">Потерянные клиенты</button>
     <button class="tab-btn" id="btn-fall" aria-selected="false" onclick="showTab('fall')">Падающие клиенты</button>
@@ -145,7 +145,7 @@
 <main class="wrap">
   <section id="tab-doli" aria-labelledby="btn-doli">
     <div class="panel charts">
-      <h2>Доли клиентов в выручке</h2>
+      <h2>Сводка Декабрь</h2>
       <div class="grid-exec">
         <div class="exec-card">
           <div class="donut-title">Общее выполнение плана</div>
@@ -163,18 +163,8 @@
           <div class="legend" id="donut-zv-legend"></div>
         </div>
       </div>
-      <div id="bars"></div>
     </div>
-    <div class="panel">
-      <h2>Все клиенты — доля в выручке</h2>
-      <div class="note">Доля = выручка клиента / итог всей базы (оба менеджера).</div>
-      <div class="table-wrap"><table id="t-doli">
-        <thead><tr><th scope="col">Клиент</th><th scope="col" class="num">Доля, %</th></tr></thead>
-        <tbody></tbody>
-        <tfoot><tr><td>ИТОГО</td><td class="num" id="doli-total-pct">100,00%</td></tr></tfoot>
-      </table></div>
-    </div>
-  </section>
+</section>
 
   <section id="tab-plan" hidden aria-labelledby="btn-plan">
     <div class="panel">
@@ -506,24 +496,35 @@ function buildFall(){
   root.innerHTML = html;
 }
 
-/* ===== Вкладка «Доли клиентов» ===== */
-function buildDoli(){
-  var tb = document.querySelector("#t-doli tbody");
-  var html = "";
-  var base = CLIENTS.filter(function(c){return c[1]!==null;});
-  base.forEach(function(c){
-    html += "<tr"+(isVIP(c[0])?" class=\"vip-row\"":"")+"><td>"+c[0]+(isVIP(c[0])?" <span class=\"vip-badge\">VIP</span>":"")+"</td><td class=\"num\">"+pctStr(c[1]/total25)+"</td></tr>";
+/* ===== Вкладка «Сводка Декабрь» ===== */
+function buildSummary(){
+  var html = '<div class="lbl"></div><div class="head">Общее</div><div class="head">Щудро М.А.</div><div class="head">Зейвальд Р.О.</div>';
+  var rows = [['Факт 12.2026, ₽','f26'],['План 12.2026, ₽','plan'],['Отклонение от плана, ₽','dev'],['Выполнение плана','exec'],['в т.ч. отгрузки Новотех, ₽','nt']];
+  rows.forEach(function(r){
+    html += '<div class="lbl">'+r[0]+'</div>'
+      + '<div class="num" id="s-all-'+r[1]+'"></div>'
+      + '<div class="num" id="s-sh-'+r[1]+'"></div>'
+      + '<div class="num" id="s-zv-'+r[1]+'"></div>';
   });
-  tb.innerHTML = html;
-
-  /* Кольца выполнения по менеджерам рисуются в recalcAll() (updateExecDonuts) */
-
-  /* Горизонтальные бары по всем клиентам */
-  var bh = "";
-  base.forEach(function(c,i){
-    bh += '<div class="bar-row"><span title="'+c[0]+'">'+c[0]+'</span><span class="bar-track"><span class="bar-fill" style="width:'+(c[1]/max25*100).toFixed(2)+'%;background:'+PALETTE[i<10?i:10]+'"></span></span><span class="num">'+fmt(c[1])+'</span></div>';
-  });
-  document.getElementById("bars").innerHTML = bh;
+  document.getElementById("sum-grid").innerHTML = html;
+}
+function setSumCol(p, t){
+  var el = document.getElementById("s-"+p+"-f26");
+  if(!el) return;
+  el.textContent = (t.has===undefined || t.has) ? fmt(t.f26) : "";
+  document.getElementById("s-"+p+"-plan").textContent = fmt(t.plan);
+  var dev = t.f26 - t.plan;
+  document.getElementById("s-"+p+"-dev").textContent = (dev>0?"+":"")+fmt(dev);
+  document.getElementById("s-"+p+"-exec").textContent = pctStr(t.f26/t.plan);
+  document.getElementById("s-"+p+"-nt").textContent = (t.nt>0) ? fmt(t.nt) : "—";
+}
+function updateSummary(sumAll){
+  var all = {f26:sumAll, plan:total25*GROWTH, has:true};
+  all.dev = all.f26 - all.plan;
+  all.nt = CLIENTS.reduce(function(s,c){return s+(c[3]||0);},0);
+  setSumCol("all", all);
+  setSumCol("sh", mgrTotals("Щудро"));
+  setSumCol("zv", mgrTotals("Зейвальд"));
 }
 
 /* ===== Вкладка «План Декабрь 2026» ===== */
@@ -635,6 +636,7 @@ function recalcAll(){
   fillMgr("Щудро","sh");
   fillMgr("Зейвальд","zv");
   updateExecDonuts(sum);
+  updateSummary(sum);
 }
 
 function bindEvents(){
@@ -654,7 +656,7 @@ function bindEvents(){
   });
 }
 
-buildDoli();
+buildSummary();
 buildLost();
 buildFall();
 buildPlan();
@@ -662,4 +664,4 @@ bindEvents();
 </script>
 </body>
 </html>
-<!-- v: 2026-12-08-3 -->
+<!-- v: 2026-12-08-4 -->
