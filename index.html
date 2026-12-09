@@ -63,7 +63,7 @@
   .fall-d{color:#a83939;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rest-line{padding:6px 14px 10px;color:#8a6407;font-size:12.5px;border-top:1px dashed var(--line)}
   .lost-mgr{margin:14px 0 8px;font-weight:700;color:#1f2a3d;font-size:14px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px}.mgr-arrow{display:inline-block;transition:transform .15s;color:#7a869a;font-size:11px}.mgr-count{color:#7a869a;font-weight:400;font-size:12px}.mgr-block.collapsed .mgr-arrow{transform:rotate(-90deg)}.mgr-block.collapsed .lost-card{display:none}
-  .sum-grid{display:grid;grid-template-columns:minmax(150px,auto) 1fr 1fr 1fr;gap:4px 12px;align-items:center;margin-top:var(--sp-3);font-size:13.5px}.sum-grid .lbl{color:var(--muted)}.sum-grid .head{font-weight:700;color:var(--muted);text-align:center;font-size:13px;padding-bottom:4px;border-bottom:1px solid var(--line)}.sum-grid .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.grid-exec{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--sp-3);align-items:start}
+  .sum-grid{display:grid;grid-template-columns:minmax(150px,auto) 1fr 1fr 1fr;gap:4px 12px;align-items:center;margin-top:var(--sp-3);font-size:13.5px}.sum-grid .lbl{color:var(--muted)}.sum-grid .head{font-weight:700;color:var(--muted);text-align:center;font-size:13px;padding-bottom:4px;border-bottom:1px solid var(--line)}.sum-grid .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.sum-grid .lbl.day{background:#fff3c9;border:1px solid #f2df9a;border-radius:8px;padding:4px 10px;color:var(--text);font-weight:600}.sum-grid .num.day{background:#fff3c9;border:1px solid #f2df9a;border-radius:8px;padding:5px 10px;font-size:16.5px}.grid-exec{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--sp-3);align-items:start}
   .exec-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--surface);text-align:center}
   .exec-card svg{max-width:100%;height:auto}
   .exec-meta{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
@@ -504,10 +504,11 @@ function buildSummary(){
   var html = '<div class="lbl"></div><div class="head">Общее</div><div class="head">Щудро М.А.</div><div class="head">Зейвальд Р.О.</div>';
   var rows = [['Факт 12.2026, ₽','f26'],['План 12.2026, ₽','plan'],['Отклонение от плана, ₽','dev'],['Выполнение плана','exec'],['Нужно в день, ₽','day'],['в т.ч. отгрузки Новотех, ₽','nt']];
   rows.forEach(function(r){
-    html += '<div class="lbl"'+(r[1]==='day'?' id="lbl-day"':'')+'>'+r[0]+'</div>'
-      + '<div class="num" id="s-all-'+r[1]+'"></div>'
-      + '<div class="num" id="s-sh-'+r[1]+'"></div>'
-      + '<div class="num" id="s-zv-'+r[1]+'"></div>';
+    var dayCls = (r[1]==='day' ? ' day' : '');
+    html += '<div class="lbl'+dayCls+'"'+(r[1]==='day'?' id="lbl-day"':'')+'>'+r[0]+'</div>'
+      + '<div class="num'+dayCls+'" id="s-all-'+r[1]+'"></div>'
+      + '<div class="num'+dayCls+'" id="s-sh-'+r[1]+'"></div>'
+      + '<div class="num'+dayCls+'" id="s-zv-'+r[1]+'"></div>';
   });
   sg.innerHTML = html;
 }
@@ -689,4 +690,4 @@ bindEvents();
 </script>
 </body>
 </html>
-<!-- v: 2026-12-09-1 -->
+<!-- v: 2026-12-09-2 -->
