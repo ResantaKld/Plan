@@ -502,16 +502,29 @@ function buildSummary(){
   var sg = document.getElementById("sum-grid");
   if(!sg) return;
   var html = '<div class="lbl"></div><div class="head">Общее</div><div class="head">Щудро М.А.</div><div class="head">Зейвальд Р.О.</div>';
-  var rows = [['Факт 12.2026, ₽','f26'],['План 12.2026, ₽','plan'],['Отклонение от плана, ₽','dev'],['Выполнение плана','exec'],['в т.ч. отгрузки Новотех, ₽','nt']];
+  var rows = [['Факт 12.2026, ₽','f26'],['План 12.2026, ₽','plan'],['Отклонение от плана, ₽','dev'],['Выполнение плана','exec'],['Нужно в день, ₽','day'],['в т.ч. отгрузки Новотех, ₽','nt']];
   rows.forEach(function(r){
-    html += '<div class="lbl">'+r[0]+'</div>'
+    html += '<div class="lbl"'+(r[1]==='day'?' id="lbl-day"':'')+'>'+r[0]+'</div>'
       + '<div class="num" id="s-all-'+r[1]+'"></div>'
       + '<div class="num" id="s-sh-'+r[1]+'"></div>'
       + '<div class="num" id="s-zv-'+r[1]+'"></div>';
   });
   sg.innerHTML = html;
 }
-function setSumCol(p, t){
+/* Рабочие дни до конца месяца: от завтра до конца месяца, без сб/вс и пятниц */
+function workDaysLeft(){
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  var last = new Date(y, m+1, 0).getDate();
+  var n = 0;
+  for(var day=d+1; day<=last; day++){
+    var wd = new Date(y, m, day).getDay();
+    if(wd===0 || wd===6 || wd===5) continue;
+    n++;
+  }
+  return n;
+}
+function setSumCol(p, t, n){
   var el = document.getElementById("s-"+p+"-f26");
   if(!el) return;
   el.textContent = (t.has===undefined || t.has) ? fmt(t.f26) : "";
@@ -519,15 +532,24 @@ function setSumCol(p, t){
   var dev = t.f26 - t.plan;
   document.getElementById("s-"+p+"-dev").textContent = (dev>0?"+":"")+fmt(dev);
   document.getElementById("s-"+p+"-exec").textContent = pctStr(t.f26/t.plan);
+  var elDay = document.getElementById("s-"+p+"-day");
+  if(elDay){
+    if(t.f26 >= t.plan) elDay.textContent = "план выполнен";
+    else if(n>0) elDay.textContent = fmt((t.plan - t.f26)/n);
+    else elDay.textContent = "—";
+  }
   document.getElementById("s-"+p+"-nt").textContent = (t.nt>0) ? fmt(t.nt) : "—";
 }
 function updateSummary(sumAll){
+  var n = workDaysLeft();
+  var lbl = document.getElementById("lbl-day");
+  if(lbl) lbl.textContent = "Нужно в день ("+n+" раб. дн.), ₽";
   var all = {f26:sumAll, plan:total25*GROWTH, has:true};
   all.dev = all.f26 - all.plan;
   all.nt = CLIENTS.reduce(function(s,c){return s+(c[3]||0);},0);
-  setSumCol("all", all);
-  setSumCol("sh", mgrTotals("Щудро"));
-  setSumCol("zv", mgrTotals("Зейвальд"));
+  setSumCol("all", all, n);
+  setSumCol("sh", mgrTotals("Щудро"), n);
+  setSumCol("zv", mgrTotals("Зейвальд"), n);
 }
 
 /* ===== Вкладка «План Декабрь 2026» ===== */
@@ -667,4 +689,4 @@ bindEvents();
 </script>
 </body>
 </html>
-<!-- v: 2026-12-08-5 -->
+<!-- v: 2026-12-09-1 -->
